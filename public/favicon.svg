@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B2027"/>
+  <!-- Minimalist faceted gem for Joyería Miryan -->
+  <path
+    d="M21 17H43L52 28L32 50L12 28L21 17Z"
+    stroke="#F7F9FA"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+  />
+  <!-- Central facet accent in Dark Raspberry -->
+  <path d="M25 28L32 50L39 28H25Z" fill="#89023E"/>
+  <!-- Crown & pavilion facet lines -->
+  <path
+    d="M12 28H52M21 17L25 28L32 17L39 28L43 17"
+    stroke="#F7F9FA"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
