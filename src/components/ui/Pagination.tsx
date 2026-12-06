@@ -144,7 +144,7 @@ export function Pagination({
               disabled={safePage <= 1}
               onClick={() => onPageChange(safePage - 1)}
               aria-label="Página anterior"
-              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
+              className="w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             >
               <CaretLeft className="w-4 h-4" />
@@ -166,7 +166,7 @@ export function Pagination({
                   aria-label={`Página ${item}`}
                   aria-current={item === safePage ? 'page' : undefined}
                   className={cn(
-                    'min-w-[36px] sm:min-w-[32px] h-9 sm:h-8 px-2 font-mono-num text-xs transition-colors cursor-pointer touch-manipulation',
+                    'min-w-[44px] sm:min-w-[32px] h-11 sm:h-8 px-2 font-mono-num text-xs transition-colors cursor-pointer touch-manipulation',
                     item === safePage ? 'font-bold text-white' : 'font-medium hover:bg-black/[0.04]'
                   )}
                   style={
@@ -184,7 +184,7 @@ export function Pagination({
               disabled={safePage >= totalPages}
               onClick={() => onPageChange(safePage + 1)}
               aria-label="Página siguiente"
-              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
+              className="w-11 h-11 sm:w-8 sm:h-8 flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
               style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
             >
               <CaretRight className="w-4 h-4" />
@@ -197,7 +197,7 @@ export function Pagination({
               disabled={safePage <= 1}
               onClick={() => onPageChange(safePage - 1)}
               aria-label="Página anterior"
-              className="w-9 h-9 sm:w-8 sm:h-8 border flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
+              className="w-11 h-11 sm:w-8 sm:h-8 border flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
@@ -225,7 +225,7 @@ export function Pagination({
                   aria-label={`Página ${item}`}
                   aria-current={item === safePage ? 'page' : undefined}
                   className={cn(
-                    'min-w-[36px] sm:min-w-[32px] h-9 sm:h-8 px-2 border font-mono-num text-xs transition-all cursor-pointer touch-manipulation',
+                    'min-w-[44px] sm:min-w-[32px] h-11 sm:h-8 px-2 border font-mono-num text-xs transition-all cursor-pointer touch-manipulation',
                     item === safePage ? 'font-bold text-white shadow-xs' : 'font-medium hover:bg-black/[0.04]'
                   )}
                   style={
@@ -253,7 +253,7 @@ export function Pagination({
               disabled={safePage >= totalPages}
               onClick={() => onPageChange(safePage + 1)}
               aria-label="Página siguiente"
-              className="w-9 h-9 sm:w-8 sm:h-8 border flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
+              className="w-11 h-11 sm:w-8 sm:h-8 border flex items-center justify-center transition-colors cursor-pointer touch-manipulation disabled:opacity-40 disabled:pointer-events-none hover:bg-black/[0.04]"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',

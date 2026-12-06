@@ -73,10 +73,10 @@ export function DataGrid<T>({
   const gapClass = gap === 'sm' ? 'gap-3' : 'gap-4'
 
   return (
-    <div className={cn('space-y-4', className)}>
+    <div className={cn('@container space-y-4', className)}>
       <div className={cn('grid', colClasses, gapClass)}>
         {visibleItems.map((item, idx) => (
-          <div key={keyExtractor(item, idx)} className="min-w-0">
+          <div key={keyExtractor(item, idx)} className="@container min-w-0">
             {renderItem(item)}
           </div>
         ))}

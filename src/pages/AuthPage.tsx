@@ -78,7 +78,7 @@ export function AuthPage() {
 
   return (
     <div
-      className="min-h-screen grid grid-cols-1 lg:grid-cols-12"
+      className="min-h-dvh grid grid-cols-1 lg:grid-cols-12"
       style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
     >
       {/* Left: Architectural Terminal Status Panel */}

@@ -308,7 +308,7 @@ export function KardexPage() {
       </div>
 
       {/* Metric Strip */}
-      <div className="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
+      <div className="metric-strip metric-strip-grid grid grid-cols-2 lg:grid-cols-4">
         <div className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
             Movimientos Kardex

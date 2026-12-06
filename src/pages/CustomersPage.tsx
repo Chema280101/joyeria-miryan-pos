@@ -456,7 +456,7 @@ export function CustomersPage() {
 
       {/* Unified Summary Metric Strip */}
       <div
-        className="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x"
+        className="metric-strip metric-strip-grid grid grid-cols-2 lg:grid-cols-4"
         style={{ borderColor: 'var(--border-subtle)' }}
       >
         <div className="p-4 space-y-1" style={{ borderColor: 'var(--border-subtle)' }}>

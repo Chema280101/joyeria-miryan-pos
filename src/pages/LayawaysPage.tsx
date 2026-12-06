@@ -524,7 +524,7 @@ export function LayawaysPage() {
       </div>
 
       {/* Metric Strip */}
-      <div className="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
+      <div className="metric-strip metric-strip-grid grid grid-cols-2 lg:grid-cols-4">
         <div className="p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
             Separados activos
@@ -599,6 +599,58 @@ export function LayawaysPage() {
         data={filtered}
         columns={columns}
         keyExtractor={(l) => l.id}
+        mobileCardRender={(l) => {
+          const pct = l.total > 0 ? Math.min(100, Math.round((l.paidAmount / l.total) * 100)) : 0
+          const statusMap = {
+            ACTIVE: { label: 'Activo', bg: 'var(--brand-accent-soft)', color: 'var(--brand-accent-text)' },
+            COMPLETED: { label: 'Convertido', bg: '#ecfdf5', color: '#047857' },
+            CANCELLED: { label: 'Anulado', bg: '#fef2f2', color: '#dc2626' },
+          }[l.status]
+          return (
+            <div className="space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-mono-num text-xs font-bold truncate">{l.code}</p>
+                  <p className="text-xs font-semibold truncate">{l.customerName}</p>
+                </div>
+                <span
+                  className="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[11px] font-bold shrink-0"
+                  style={{ backgroundColor: statusMap.bg, color: statusMap.color }}
+                >
+                  {statusMap.label}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span style={{ color: 'var(--text-muted)' }}>
+                  Abonado {formatCurrency(l.paidAmount)} / {formatCurrency(l.total)} ({pct}%)
+                </span>
+                <span
+                  className="font-mono-num font-bold shrink-0"
+                  style={{ color: l.balance > 0 && l.status === 'ACTIVE' ? 'var(--brand-accent)' : 'var(--text-muted)' }}
+                >
+                  Saldo: {formatCurrency(l.balance)}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                <span className="text-[11px] font-mono-num" style={{ color: 'var(--text-muted)' }}>
+                  Límite: {l.dueDate}
+                </span>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setDetailTarget(l)
+                    setPaymentAmount(l.balance > 0 ? String(l.balance) : '')
+                  }}
+                >
+                  Ver detalle
+                </Button>
+              </div>
+            </div>
+          )
+        }}
         pagination={{
           page,
           pageSize,

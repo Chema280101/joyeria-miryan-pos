@@ -374,7 +374,7 @@ export function InventoryExcelModal({
                 <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                   1. Formato de archivo
                 </p>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() => setExportFormat('xlsx')}
@@ -427,7 +427,7 @@ export function InventoryExcelModal({
                 <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                   2. Alcance de productos
                 </p>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {[
                     { id: 'all' as const, label: 'Todo el catálogo', count: products.length },
                     { id: 'filtered' as const, label: 'Filtro actual', count: filteredProducts.length },

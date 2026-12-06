@@ -374,7 +374,7 @@ export function POSPage() {
     <div
       className={cn(
         'grid grid-cols-1 xl:grid-cols-12 gap-6 items-start',
-        cart.length > 0 && 'pb-20 xl:pb-0'
+        cart.length > 0 && 'pb-24 xl:pb-0'
       )}
     >
       {/* Left: Tactile Product Catalog */}
@@ -636,7 +636,7 @@ export function POSPage() {
                             updateCartQty(p.id, inCart - 1)
                           }}
                           aria-label={`Restar ${p.name}`}
-                          className="w-7 h-7 rounded-[5px] flex items-center justify-center border cursor-pointer hover:bg-black/5 transition-colors"
+                          className="w-10 h-10 sm:w-8 sm:h-8 rounded-[5px] flex items-center justify-center border cursor-pointer hover:bg-black/5 transition-colors touch-manipulation"
                           style={{
                             borderColor: 'var(--border-strong)',
                             backgroundColor: 'var(--bg-surface)',
@@ -646,7 +646,7 @@ export function POSPage() {
                         </button>
                       )}
                       <span
-                        className="w-7 h-7 rounded-[5px] flex items-center justify-center transition-colors border"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-[5px] flex items-center justify-center transition-colors border"
                         style={{
                           backgroundColor: inCart > 0 ? 'var(--brand-accent)' : 'var(--bg-subtle)',
                           borderColor: inCart > 0 ? 'var(--brand-accent)' : 'var(--border-strong)',
@@ -699,7 +699,7 @@ export function POSPage() {
         )}
 
         <div
-          className="panel overflow-hidden flex flex-col xl:min-h-[calc(100vh-7.5rem)]"
+          className="panel overflow-hidden flex flex-col xl:min-h-[calc(100dvh-7.5rem)]"
           style={{ borderColor: 'var(--border-strong)', boxShadow: 'var(--shadow-elevated)' }}
         >
           {/* Crisp Ink Ticket Header with Signal Red Top Rule */}
@@ -1048,7 +1048,7 @@ export function POSPage() {
                   >
                     Medio de pago
                   </span>
-                  <div className="grid grid-cols-5 gap-1.5">
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
                     {PAYMENT_OPTIONS.map((opt) => {
                       const active = quickMethod === opt.id
                       return (
@@ -1158,7 +1158,7 @@ export function POSPage() {
 
               {!isMixed ? (
                 <div className="space-y-3">
-                  <div className="grid grid-cols-5 gap-1.5">
+                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
                     {PAYMENT_OPTIONS.map((opt) => {
                       const active = primaryMethod === opt.id
                       return (
@@ -1356,7 +1356,7 @@ export function POSPage() {
               style={{ borderColor: 'var(--border-subtle)' }}
             >
               <span className="block text-xs font-semibold">Comprobante</span>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {(
                   [
                     { id: 'INTERNAL', label: 'Nota de venta', sub: 'Control interno' },

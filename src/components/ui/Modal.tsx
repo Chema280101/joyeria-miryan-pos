@@ -124,7 +124,7 @@ export function Modal({
         aria-label={!labelledBy ? ariaLabel : undefined}
         tabIndex={-1}
         className={cn(
-          'modal-dialog w-full max-h-[92vh] focus:outline-none',
+          'modal-dialog w-full max-h-[92dvh] focus:outline-none',
           maxWidthClass,
           variant === 'panel' &&
             cn(
@@ -206,7 +206,7 @@ export function ModalHeader({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="w-9 h-9 -mr-1 -mt-0.5 flex items-center justify-center hover:bg-black/[0.06] active:bg-black/[0.09] transition-colors cursor-pointer shrink-0 touch-manipulation"
+            className="w-11 h-11 sm:w-9 sm:h-9 -mr-1 -mt-0.5 flex items-center justify-center hover:bg-black/[0.06] active:bg-black/[0.09] transition-colors cursor-pointer shrink-0 touch-manipulation"
             style={{
               borderRadius: 'var(--radius-control)',
               color: 'var(--text-muted)',

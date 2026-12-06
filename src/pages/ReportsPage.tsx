@@ -247,7 +247,7 @@ export function ReportsPage() {
       </div>
 
       {/* Period Performance Metric Strip */}
-      <div className="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
+      <div className="metric-strip metric-strip-grid grid grid-cols-2 lg:grid-cols-4">
         <div className="p-4 space-y-1">
           <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Ventas del período
@@ -336,7 +336,8 @@ export function ReportsPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-7 gap-1.5 sm:gap-2 items-end h-36 pt-4">
+          <div className="overflow-x-auto pb-1">
+            <div className="grid grid-cols-7 gap-1.5 sm:gap-2 items-end h-36 pt-4 min-w-[340px]">
             {dailyTrend.days.map((day) => {
               const hasSales = day.total > 0
               const heightPct = hasSales
@@ -384,6 +385,7 @@ export function ReportsPage() {
                 </div>
               )
             })}
+            </div>
           </div>
         </div>
 

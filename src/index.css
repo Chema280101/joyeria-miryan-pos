@@ -24,6 +24,10 @@
     --radius-control: 6px;
     --radius-panel: 8px;
     --radius-module: 8px;
+
+    /* Fluid typography scale (360px -> 1440px) */
+    --text-page-title: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+    --text-section-title: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
   }
 
   /* Radius scales */
@@ -145,6 +149,11 @@
     color: var(--text-primary);
   }
 
+  h1 {
+    font-size: var(--text-page-title);
+    line-height: 1.2;
+  }
+
   a {
     text-underline-offset: 3px;
   }
@@ -188,6 +197,16 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-card);
+}
+
+.metric-strip-grid {
+  background-color: var(--border-subtle);
+  gap: 1px;
+  overflow: hidden;
+}
+
+.metric-strip-grid > * {
+  background-color: var(--bg-surface);
 }
 
 .panel-interactive {

@@ -171,7 +171,7 @@ export function SalesPage() {
       </div>
 
       {/* Unified Summary Metric Strip */}
-      <div className="metric-strip grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)]">
+      <div className="metric-strip metric-strip-grid grid grid-cols-2 lg:grid-cols-4">
         <div className="p-4 space-y-1">
           <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
             Operaciones
@@ -550,6 +550,74 @@ export function SalesPage() {
             },
           ] satisfies DataTableColumn<Sale>[]
         }
+        mobileCardRender={(s) => (
+          <div className="space-y-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-mono-num text-xs font-bold truncate">{s.saleNumber}</p>
+                <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  {formatDateTime(s.createdAt)}
+                </p>
+              </div>
+              <span className="font-mono-num text-base font-bold shrink-0" style={{ color: 'var(--brand-accent)' }}>
+                {formatCurrency(s.total, settings.currency)}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-medium truncate">{s.customerName || 'Cliente Varios'}</span>
+              <span
+                className="font-mono-num text-[10.5px] font-semibold px-2 py-0.5 rounded-[4px] border shrink-0"
+                style={{
+                  backgroundColor: s.documentType === 'INTERNAL' ? 'var(--bg-subtle)' : 'var(--brand-accent-soft)',
+                  borderColor: 'var(--border-subtle)',
+                  color: s.documentType === 'INTERNAL' ? 'var(--text-secondary)' : 'var(--brand-accent-text)',
+                }}
+              >
+                {s.documentType === 'INTERNAL' ? 'Nota venta' : s.documentType}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div className="flex flex-wrap gap-1 min-w-0">
+                {s.paymentBreakdown.map((b, i) => {
+                  const info = PAYMENT_CHANNELS[b.method]
+                  return (
+                    <span
+                      key={`${b.method}-${i}`}
+                      className="inline-flex items-center gap-1 font-mono-num text-[10.5px] font-semibold px-1.5 py-0.5 rounded"
+                      style={{ backgroundColor: info.bgSoft, color: info.color }}
+                    >
+                      <PaymentBrandIcon method={b.method} size="xs" />
+                      <span>{info.shortLabel}</span>
+                    </span>
+                  )
+                })}
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setPreviewSale(s)}
+                  leftIcon={<Eye className="w-3.5 h-3.5" />}
+                >
+                  Ticket
+                </Button>
+                {s.documentType === 'INTERNAL' && (
+                  <Button
+                    variant="accent"
+                    size="sm"
+                    onClick={() => openUpgrade(s)}
+                    leftIcon={<SealCheck className="w-3.5 h-3.5" />}
+                  >
+                    CPE
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       />
 
       {/* Voucher Preview Modal */}

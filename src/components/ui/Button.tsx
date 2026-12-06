@@ -32,10 +32,10 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'min-h-[40px] sm:min-h-[36px] px-3 py-1.5 text-xs gap-1.5',
+  sm: 'min-h-[44px] sm:min-h-[36px] px-3 py-1.5 text-xs gap-1.5',
   md: 'min-h-[44px] sm:min-h-[42px] px-4 py-2 text-[13px] gap-2',
   lg: 'min-h-[46px] sm:min-h-[44px] px-5 py-2.5 text-sm gap-2',
-  icon: 'w-10 h-10 sm:w-9 sm:h-9 p-0 shrink-0',
+  icon: 'w-11 h-11 sm:w-9 sm:h-9 p-0 shrink-0',
 }
 
 export function buttonStyles({

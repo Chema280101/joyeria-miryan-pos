@@ -238,7 +238,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className="min-h-screen flex flex-col lg:flex-row"
+      className="min-h-dvh flex flex-col lg:flex-row"
       style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
     >
       {/* Mobile Header */}
@@ -255,7 +255,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="w-9 h-9 rounded-[5px] border border-white/25 bg-black/15 flex items-center justify-center cursor-pointer shrink-0 text-white"
+            className="w-11 h-11 rounded-[5px] border border-white/25 bg-black/15 flex items-center justify-center cursor-pointer shrink-0 text-white touch-manipulation"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <List className="w-4 h-4" />}
           </button>
@@ -290,7 +290,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
       {/* Architectural White Catalog Rail with Red Brand Header */}
       <aside
         className={cn(
-          'print:hidden fixed inset-y-0 left-0 z-40 flex flex-col transition-[width,transform] duration-150 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 shrink-0 border-r select-none',
+          'print:hidden fixed inset-y-0 left-0 z-40 flex flex-col transition-[width,transform] duration-150 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0 shrink-0 border-r select-none',
           collapsed ? 'lg:w-[68px] w-64' : 'w-64',
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         )}
@@ -406,7 +406,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        'relative flex items-center rounded-[5px] text-[13px] border transition-colors duration-150 cursor-pointer min-h-[38px]',
+                        'relative flex items-center rounded-[5px] text-[13px] border transition-colors duration-150 cursor-pointer min-h-[44px] lg:min-h-[38px] touch-manipulation',
                         collapsed ? 'justify-center px-2' : 'justify-between px-2.5',
                         isActive ? 'font-bold' : 'font-medium border-transparent hover:bg-[var(--bg-rail-hover)]'
                       )
@@ -470,7 +470,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
               cn(
-                'relative flex items-center rounded-[5px] text-[13px] border transition-colors duration-150 cursor-pointer min-h-[38px]',
+                'relative flex items-center rounded-[5px] text-[13px] border transition-colors duration-150 cursor-pointer min-h-[44px] lg:min-h-[38px] touch-manipulation',
                 collapsed ? 'justify-center px-2' : 'gap-2.5 px-2.5',
                 isActive ? 'font-bold' : 'font-medium border-transparent hover:bg-[var(--bg-rail-hover)]'
               )
@@ -525,7 +525,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
               onClick={handleLogout}
               title="Salir de turno"
               aria-label="Salir de turno"
-              className="w-8 h-8 flex items-center justify-center rounded-[5px] hover:bg-[var(--bg-rail-hover)] transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 lg:w-8 lg:h-8 flex items-center justify-center rounded-[5px] hover:bg-[var(--bg-rail-hover)] transition-colors cursor-pointer shrink-0 touch-manipulation"
               style={{ color: 'var(--text-rail-muted)' }}
             >
               <SignOut className="w-4 h-4" />

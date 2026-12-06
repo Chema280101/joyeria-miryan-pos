@@ -24,6 +24,8 @@ export interface DataTableProps<T> {
   compact?: boolean
   embedded?: boolean
   onRowClick?: (row: T) => void
+  /** Optional card renderer for viewports < md; falls back to horizontal scroll table when omitted */
+  mobileCardRender?: (row: T) => ReactNode
   pagination?: Omit<PaginationProps, 'totalItems'> & { totalItems?: number }
   className?: string
 }
@@ -38,6 +40,7 @@ export function DataTable<T>({
   compact = false,
   embedded = false,
   onRowClick,
+  mobileCardRender,
   pagination,
   className,
 }: DataTableProps<T>) {
@@ -120,7 +123,24 @@ export function DataTable<T>({
 
   return (
     <div className={cn(!embedded && 'panel', 'overflow-hidden', className)}>
-      <div className="overflow-x-auto">
+      {mobileCardRender && (
+        <div className="md:hidden divide-y divide-[var(--border-subtle)]">
+          {visibleRows.map((row, idx) => (
+            <div
+              key={keyExtractor(row, idx)}
+              onClick={onRowClick ? () => onRowClick(row) : undefined}
+              className={cn(
+                'p-4 transition-colors',
+                onRowClick && 'cursor-pointer active:bg-[var(--bg-subtle)]'
+              )}
+            >
+              {mobileCardRender(row)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className={cn(mobileCardRender ? 'hidden md:block overflow-x-auto' : 'overflow-x-auto')}>
         <table className="w-full text-left text-[13px] border-collapse">
           <thead>
             <tr
